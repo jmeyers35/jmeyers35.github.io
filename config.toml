@@ -1,0 +1,19 @@
+# Zola configuration
+# Docs: https://www.getzola.org/documentation/getting-started/configuration/
+
+base_url = "https://jmeyers35.github.io"
+title = "Jacob Meyers"
+description = "Personal website and blog"
+default_language = "en"
+compile_sass = true
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["rss.xml"]
+
+[markdown]
+highlight_code = true
+highlight_theme = "css"
+
+[extra]
+author = "Jacob Meyers"
+github = "https://github.com/jmeyers35"

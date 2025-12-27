@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Hi, I'm {{ config.extra.author }}</h1>
+    <p>Welcome to my personal website.</p>
+</section>
+
+<section class="recent-posts">
+    <h2>Recent Posts</h2>
+    {% set blog = get_section(path="blog/_index.md") %}
+    {% for page in blog.pages | slice(end=3) %}
+    <article class="post-preview">
+        <h3><a href="{{ page.permalink }}">{{ page.title }}</a></h3>
+        <time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time>
+        {% if page.description %}
+        <p>{{ page.description }}</p>
+        {% endif %}
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}
